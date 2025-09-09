@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LOAD MORE IMAGE</title>
+    <style>
+      body {
+        background-color: aqua;
+        margin: 0;
+        padding: 20px;
+      }
+      #imagin {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      #imagin img {
+        height: 200px;
+        width: 200px;
+        border: 2px solid red;
+        border-radius: 10px;
+      }
+      #btn-container {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+      }
+      button {
+        padding: 15px 25px;
+        background-color: hotpink;
+        border: none;
+        border-radius: 20px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="imagin"></div>
+    <div id="btn-container">
+      <button id="btn">LOAD MORE</button>
+    </div>
+    <script>
+      let i = 1;
+      document.getElementById("btn").onclick = () => {
+        // if (i > 100) return alert("100 image complete");
+        for (let j = 1; j < 10 && i <= 1000; j++, i++) {
+          document.getElementById(
+            "imagin"
+          ).innerHTML += `<img src="https://picsum.photos/seed/${i}/200/150">`;
+        }
+      };
+    </script>
+  </body>
+</html>
